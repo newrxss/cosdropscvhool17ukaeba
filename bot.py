@@ -84,7 +84,7 @@ ITEMS = [("basic_star","⭐ Star","common",20),("basic_blue","🔷 Blue","rare",
     ("rare_crown","👑 Crown","epic",500),("rare_gold","✨ Badge","legendary",1500),
     ("epic_galaxy","🌌 Galaxy","epic",600),("epic_comet","☄️ Comet","legendary",1800),
     ("epic_cosmo","🚀 COSMO","mythic",5000),("night_moon","🌙 Moon","rare",130),
-    ("night_ghost","👻 Ghost","epic",550),("night_eclipse","🌑 Eclipse","legendary",2000),
+    ("night_ghost","⛄ Snowman","epic",550),("night_eclipse","🌑 Eclipse","legendary",2000),
     ("cos_crown","👑 COS Crown","legendary",2500),("cos_galaxy","🌌 Galaxy","mythic",6000),
     ("cos_core","💠 Core","mythic",8000)]
 DROPS = {"start":[("basic_star",50),("school_pen",40),("meme_skull",10)],
@@ -499,9 +499,9 @@ def casino_menu():
         ("🎡 Рулетка","cas_roulette"),("💣 Мины","cas_mines"),
         ("🃏 Блэкджек","xgame_blackjack"),("🎯 Дартс","xgame_darts"),("🧱 Башня","xgame_tower"),("🪙 Орёл/решка+","xgame_doublecoin"),
         ("🎁 Сюрприз","xgame_surprise"),("🌋 Вулкан","xgame_volcano"),("🧊 Лёд","xgame_ice"),("🔥 Огонь","xgame_fire"),
-        ("🌙 Лунный шанс","xgame_moon"),("👻 Призрак","xgame_ghost"),("🧙 Маг","xgame_wizard"),("🧟 Зомби","xgame_zombie"),
-        ("🕸️ Паутина","xgame_web"),("🎃 Тыква","xgame_pumpkin"),("🦇 Летучая мышь","xgame_bat"),("🧪 Зелье","xgame_potion"),
-        ("💀 Череп","xgame_skull"),("🕯️ Свеча","xgame_candle"),("🪦 Склеп","xgame_crypt"),("🕰️ Время","xgame_time"),("📊 Статистика","cas_stats"),
+        ("❄️ Снежный шанс","xgame_moon"),("⛄ Снеговик","xgame_ghost"),("🧤 Варежки","xgame_wizard"),("🐧 Пингвин","xgame_zombie"),
+        ("🧊 Ледяная нить","xgame_web"),("🎄 Ёлка","xgame_pumpkin"),("🛷 Санки","xgame_bat"),("☕ Какао","xgame_potion"),
+        ("💎 Ледяной кристалл","xgame_skull"),("🕯️ Зимний фонарь","xgame_candle"),("🏔️ Снежная гора","xgame_crypt"),("⏳ Зимнее время","xgame_time"),("📊 Статистика","cas_stats"),
         ("🏆 Топ","cas_top"),("◀️ Назад","home")]:
         b.button(text=t,callback_data=d)
     b.adjust(2,2,2,2,2,2,2,2,2,2,2,2,2); return b.as_markup()
@@ -1865,7 +1865,7 @@ def a2_root_kb():
         ("🎰 Казино","a2_casino"),("📜 Логи","a2_logs"),("🛠 Сервис","a2_maint"),
         ("📢 Рассылка","a2_broadcast"),("⚙️ Лимиты","a3_root"),
         ("💰 Экономика","a3_econ"),("🎯 Массовые","a3_mass"),
-        ("🏆 СЕЗОНЫ / СОБЫТИЯ","a2_season"),("🛒 Рынок/обмен","a2_economy_market"),("🎃 Хэллоуин","halloween_admin"),
+        ("🏆 СЕЗОНЫ / СОБЫТИЯ","a2_season"),("🛒 Рынок/обмен","a2_economy_market"),("❄️ Зимняя тема","winter_admin"),
         ("🔴 Выключить бота","a2_maintenance"),
         ("☢️ Сбросить ВСЁ у игроков","a2_wipe"),
         ("📁 Экспорт","a3_export"),("🛠 Диагностика","a3_diag"),
@@ -3404,7 +3404,7 @@ async def tour_cancel(callback:CallbackQuery):
     await season_admin_tournaments(callback)
 
 
-# ========== COS-DROP: MARKET / CONTRACTS / TRADING / HALLOWEEN / CUSTOM CASINO ==========
+# ========== COS-DROP: MARKET / CONTRACTS / TRADING / WINTER / CUSTOM CASINO ==========
 # Tables are additive; the existing users, inventory and economy tables are never reset.
 def init_extra_features():
     con=db()
@@ -3415,10 +3415,13 @@ def init_extra_features():
     CREATE TABLE IF NOT EXISTS contract_claims(id INTEGER PRIMARY KEY AUTOINCREMENT,user_id INTEGER,contract_id INTEGER,created_at TEXT);
     CREATE TABLE IF NOT EXISTS custom_casino(id INTEGER PRIMARY KEY AUTOINCREMENT,code TEXT UNIQUE,title TEXT,description TEXT,multiplier REAL DEFAULT 1.8,enabled INTEGER DEFAULT 1);
     """)
-    games=[('blackjack','🃏 Блэкджек','Набери удачную комбинацию',1.9),('darts','🎯 Дартс','Попади в центр мишени',1.8),('tower','🧱 Башня','Поднимись на этаж выше',2.0),('doublecoin','🪙 Двойная монета','Угадай сторону дважды',3.5),('surprise','🎁 Сюрприз','Таинственный подарок',2.2),('volcano','🌋 Вулкан','Переживи извержение',2.0),('ice','🧊 Лёд','Не поскользнись',1.9),('fire','🔥 Огонь','Испытай огонь',2.0),('moon','🌙 Лунный шанс','Поймай лунный свет',2.1),('ghost','👻 Призрак','Не дай призраку украсть ставку',2.0),('wizard','🧙 Маг','Угадай заклинание',2.3),('zombie','🧟 Зомби','Ускользни от зомби',1.9),('web','🕸️ Паутина','Выбери безопасную нить',2.0),('pumpkin','🎃 Тыква','Найди золотую тыкву',2.5),('bat','🦇 Летучая мышь','Поймай ночной бонус',2.0),('potion','🧪 Зелье','Выбери верное зелье',2.2),('skull','💀 Череп','Испытай удачу черепа',2.0),('candle','🕯️ Свеча','Не дай свече погаснуть',1.8),('crypt','🪦 Склеп','Найди выход из склепа',2.4),('time','🕰️ Время','Останови часы вовремя',2.0)]
+    games=[('blackjack','🃏 Блэкджек','Собери удачную комбинацию',1.9),('darts','🎯 Снежный дартс','Попади точно в цель',1.8),('tower','🏔️ Ледяная башня','Поднимись выше по этажам',2.0),('doublecoin','🪙 Двойная монета','Угадай сторону дважды',3.5),('surprise','🎁 Зимний подарок','Открой таинственный подарок',2.2),('volcano','❄️ Снежная буря','Переживи метель',2.0),('ice','🧊 Ледяная дорожка','Пройди по скользкому льду',1.9),('fire','🔥 Камин','Согрейся у камина',2.0),('moon','🌙 Зимняя ночь','Поймай лунный свет',2.1),('ghost','⛄ Снеговик','Найди правильный снежный путь',2.0),('wizard','🧤 Тёплые варежки','Выбери подходящую пару',2.3),('zombie','🐧 Пингвин','Помоги пингвину добраться домой',1.9),('web','🧊 Ледяная нить','Выбери крепкую льдинку',2.0),('pumpkin','🎄 Новогодняя ёлка','Найди праздничную игрушку',2.5),('bat','🛷 Скоростные санки','Поймай снежный бонус',2.0),('potion','☕ Горячее какао','Выбери правильный напиток',2.2),('skull','💎 Ледяной кристалл','Найди редкий кристалл',2.0),('candle','🕯️ Зимний фонарь','Сохрани свет фонаря',1.8),('crypt','🏔️ Снежная гора','Найди путь к вершине',2.4),('time','⏳ Зимнее время','Останови часы вовремя',2.0)]
     for code,title,desc,mul in games:
         con.execute('INSERT OR IGNORE INTO custom_casino(code,title,description,multiplier,enabled) VALUES(?,?,?,?,1)',(code,title,desc,mul))
-    con.execute('INSERT OR IGNORE INTO contracts(title,description,item_count,reward_sd,enabled) VALUES(?,?,?,?,1)',('🎃 Хэллоуинская коллекция','Сдай 3 предмета и получи награду',3,250))
+        con.execute('UPDATE custom_casino SET title=?,description=? WHERE code=?',(title,desc,code))
+    con.execute('UPDATE contracts SET title=?,description=? WHERE title LIKE ?',('❄️ Зимняя коллекция','Сдай 3 предмета и получи зимнюю награду','%Хэллоуинская коллекция%'))
+    con.execute("UPDATE items SET name='⛄ Snowman' WHERE item_id='night_ghost'")
+    con.execute('INSERT OR IGNORE INTO contracts(title,description,item_count,reward_sd,enabled) VALUES(?,?,?,?,1)',('❄️ Зимняя коллекция','Сдай 3 предмета и получи зимнюю награду',3,250))
     con.commit(); con.close()
 
 @dp.callback_query(F.data == 'market_home')
@@ -3461,7 +3464,7 @@ async def market_create_lot_cmd(m:Message):
     con=db(); inv=con.execute('SELECT id FROM inventory WHERE user_id=? AND item_id=? LIMIT 1',(m.from_user.id,int(iid))).fetchone()
     if not inv: con.close(); return await m.answer('Предмет уже отсутствует в коллекции.')
     con.execute('DELETE FROM inventory WHERE id=?',(inv['id'],)); con.execute("INSERT INTO market_lots(seller_id,item_id,price,status,created_at) VALUES(?,?,?,'active',?)",(m.from_user.id,int(iid),price,now())); con.commit(); con.close(); set_limit(f'market_pending_{m.from_user.id}',0)
-    await m.answer(f'🎃 Лот выставлен за {price} SD!')
+    await m.answer(f'❄️ Лот выставлен за {price} SD!')
 
 @dp.callback_query(F.data.startswith('market_buy:'))
 async def market_buy(c:CallbackQuery):
@@ -3473,7 +3476,7 @@ async def market_buy(c:CallbackQuery):
     cur=con.execute("UPDATE market_lots SET status='sold' WHERE id=? AND status='active'",(lid,))
     if cur.rowcount!=1: con.rollback(); con.close(); return await c.answer('Лот уже купили.',show_alert=True)
     con.execute('UPDATE users SET sd=sd-? WHERE user_id=?',(lot['price'],c.from_user.id)); con.execute('UPDATE users SET sd=sd+? WHERE user_id=?',(lot['price'],lot['seller_id'])); con.execute('INSERT INTO inventory(user_id,item_id,obtained_at) VALUES(?,?,?)',(c.from_user.id,lot['item_id'],now())); con.commit(); con.close()
-    await c.answer('Покупка успешна!'); await c.message.edit_text(f'🎃 Лот #{lid} куплен за {lot["price"]} SD.')
+    await c.answer('Покупка успешна!'); await c.message.edit_text(f'❄️ Лот #{lid} куплен за {lot["price"]} SD.')
 
 @dp.callback_query(F.data == 'contracts_home')
 async def contracts_home(c:CallbackQuery):
@@ -3634,12 +3637,12 @@ async def contract_toggle(m:Message):
         cid=int(m.text.split()[1]); con=db(); con.execute('UPDATE contracts SET enabled=CASE enabled WHEN 1 THEN 0 ELSE 1 END WHERE id=?',(cid,)); con.commit(); con.close(); await m.answer('Статус контракта изменён.')
     except Exception: await m.answer('Формат: /contracttoggle ID')
 
-@dp.callback_query(F.data == 'halloween_admin')
-async def halloween_admin(c:CallbackQuery):
+@dp.callback_query(F.data == 'winter_admin')
+async def winter_admin(c:CallbackQuery):
     if not is_admin(c.from_user.id): return
-    set_limit('halloween_mode',1 if not get_limit('halloween_mode') else 0)
-    on=bool(get_limit('halloween_mode'))
-    await c.message.edit_text(('🎃 <b>ХЭЛЛОУИН ВКЛЮЧЁН</b>\nБу! Тыквы, призраки и ночные приключения активны.' if on else '☀️ <b>Обычная тема включена</b>'),reply_markup=back('a2_root')); await c.answer()
+    set_limit('winter_mode',1 if not get_limit('winter_mode') else 0)
+    on=bool(get_limit('winter_mode'))
+    await c.message.edit_text(('❄️ <b>ЗИМНЯЯ ТЕМА ВКЛЮЧЕНА</b>\n☃️ Снег, лёд и новогодние активности активны.' if on else '🌤️ <b>Зимний режим выключен</b>'),reply_markup=back('a2_root')); await c.answer()
 
 @dp.callback_query(F.data.startswith('xgame_'))
 async def xgame_play(c:CallbackQuery):
@@ -3657,7 +3660,7 @@ async def xgame_bet(c:CallbackQuery):
     if not game or not u or bet<get_limit('casino_min') or bet>get_limit('casino_max') or u['sd']<bet: con.close(); return await c.answer('Недостаточно SD или режим недоступен.',show_alert=True)
     win=random.random()<0.48; payout=int(bet*game['multiplier']) if win else 0
     con.execute('UPDATE users SET sd=sd-?+? WHERE user_id=?',(bet,payout,c.from_user.id)); con.execute('INSERT INTO casino_bets(user_id,game,bet,win,profit,created_at) VALUES(?,?,?,?,?,?)',(c.from_user.id,code,bet,payout,payout-bet,now())); con.commit(); balance=con.execute('SELECT sd FROM users WHERE user_id=?',(c.from_user.id,)).fetchone()['sd']; con.close()
-    await c.message.edit_text(f"{'🎃 УДАЧА!' if win else '👻 Призрак забрал ставку!'}\nСтавка: {bet} SD\nВыплата: {payout} SD\nБаланс: {balance} SD",reply_markup=InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text='🔁 Ещё раз',callback_data=f'xgame_{code}')],[InlineKeyboardButton(text='🎰 Казино',callback_data='casino')]])); await c.answer()
+    await c.message.edit_text(f"{'❄️ УДАЧА!' if win else '☃️ Не повезло в этот раз!'}\nСтавка: {bet} SD\nВыплата: {payout} SD\nБаланс: {balance} SD",reply_markup=InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text='🔁 Ещё раз',callback_data=f'xgame_{code}')],[InlineKeyboardButton(text='🎰 Казино',callback_data='casino')]])); await c.answer()
 
 
 # ========== FALLBACK ==========
