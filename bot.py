@@ -3420,7 +3420,7 @@ def init_extra_features():
         con.execute('INSERT OR IGNORE INTO custom_casino(code,title,description,multiplier,enabled) VALUES(?,?,?,?,1)',(code,title,desc,mul))
         con.execute('UPDATE custom_casino SET title=?,description=? WHERE code=?',(title,desc,code))
     con.execute('UPDATE contracts SET title=?,description=? WHERE title LIKE ?',('❄️ Зимняя коллекция','Сдай 3 предмета и получи зимнюю награду','%Хэллоуинская коллекция%'))
-    con.execute("UPDATE items SET name='⛄ Snowman' WHERE item_id='night_ghost'")
+    con.execute("UPDATE items SET name='⛄ Snowman' WHERE code='night_ghost'")
     con.execute('INSERT OR IGNORE INTO contracts(title,description,item_count,reward_sd,enabled) VALUES(?,?,?,?,1)',('❄️ Зимняя коллекция','Сдай 3 предмета и получи зимнюю награду',3,250))
     con.commit(); con.close()
 
